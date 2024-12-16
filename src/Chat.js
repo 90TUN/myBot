@@ -9,37 +9,56 @@ const ChatComponent = () => {
     ]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
-    const [savedMessageId, setSavedMessageId] = useState(null); // To track the saved message
-    const [savedContext, setSavedContext] = useState(''); // State to store saved context
-    const messagesEndRef = useRef(null); // Create a ref for auto-scrolling
+    const [savedMessageId, setSavedMessageId] = useState(null);
+    const [savedContext, setSavedContext] = useState('');
+    const [context, setContext] = useState('');
+    const [isTyping, setIsTyping] = useState(false); // New state for typing animation
+    const messagesEndRef = useRef(null);
 
     const resetZoom = () => {
-        document.body.style.zoom = '1'; // Reset zoom level
+        document.body.style.zoom = '1';
     };
 
-    // Scroll to the latest message when the messages change
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
 
     useEffect(() => {
-        scrollToBottom(); // Call scrollToBottom whenever messages change
-    }, [messages]); // This effect will run whenever `messages` is updated
+        scrollToBottom();
+    }, [messages]);
 
-    // Function to append new messages to the chat
     const appendMessage = (newMessage) => {
         setMessages((prevMessages) => [...prevMessages, newMessage]);
     };
 
-    // Save the context when the "Save Context" button is clicked
     const saveContext = (text, index) => {
-        if (!savedContext) { // Only save if there is no context already saved
+        if (!savedContext) {
             setSavedContext(text);
-            setSavedMessageId(index); // Save the ID of the message where context is saved
+            setSavedMessageId(index);
         }
     };
 
-    // Handle form submission to send a message
+    // Typing animation logic for bot messages
+    const simulateTyping = (fullMessage) => {
+        setIsTyping(true); // Start typing animation
+        let currentText = '';
+        let index = 0;
+        const intervalId = setInterval(() => {
+            if (index < fullMessage.length) {
+                currentText += fullMessage[index];
+                setMessages((prevMessages) => {
+                    const newMessages = [...prevMessages];
+                    newMessages[newMessages.length - 1] = { sender: 'bot', text: currentText }; // Update the last bot message
+                    return newMessages;
+                });
+                index++;
+            } else {
+                clearInterval(intervalId); // Clear interval when typing is done
+                setIsTyping(false); // Stop typing animation
+            }
+        }, 20); // Adjust typing speed (in milliseconds) by modifying this value
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         resetZoom();
@@ -48,15 +67,15 @@ const ChatComponent = () => {
         setInput('');
         setLoading(true);
 
-        // If there's saved context, prepend it to the user message
-        const prompt = savedContext ? `"${savedContext}", ${userMessage}` : userMessage;
+        const messageContext = savedContext || context;
+        const prompt = `${messageContext}\nUser: ${userMessage}`;
 
         try {
             const response = await axios.post('https://api.cohere.ai/v1/generate', {
                 prompt: prompt,
-                max_tokens: 1000,
+                max_tokens: 500,
                 model: 'command-xlarge-nightly',
-                temperature: 0.7,
+                temperature: 0.5,
             }, {
                 headers: {
                     'Authorization': `Bearer gDfZncDRH2Ow4jlG6Kiqcv0ED5JbfuKLKhVrQPqD`,
@@ -65,8 +84,19 @@ const ChatComponent = () => {
             });
 
             const botMessage = response.data.generations[0].text.trim();
-            appendMessage({ sender: 'bot', text: botMessage });
-            setSavedContext('');
+
+            // First, append an empty bot message (it will be updated during typing simulation)
+            appendMessage({ sender: 'bot', text: '' });
+            
+            // Simulate typing with the botMessage
+            simulateTyping(botMessage);
+
+            setContext((prevContext) => `${prevContext}\nBot: ${botMessage}`);
+
+            if (savedContext) {
+                setSavedContext('');
+                setSavedMessageId(null);
+            }
         } catch (error) {
             console.error("Error fetching data from Cohere:", error);
             appendMessage({ sender: 'bot', text: "Sorry, I couldn't respond to that." });
@@ -75,7 +105,6 @@ const ChatComponent = () => {
         }
     };
 
-    // Function to parse the message and format code blocks separately
     const parseMessage = (message) => {
         const codeBlockRegex = /```([\s\S]+?)```/g;
         const parts = [];
@@ -131,7 +160,6 @@ const ChatComponent = () => {
         return parts;
     };
 
-    // Copy button component
     const CopyButton = ({ blockTag }) => {
         const [isCopied, setIsCopied] = useState(false);
 

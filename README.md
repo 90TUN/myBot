@@ -1,70 +1,101 @@
-# Getting Started with Create React App
+# myBot 🤖
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**myBot** is a modern React-based AI chatbot application powered by the Cohere API. It provides an interactive chat interface complete with real-time response typing simulation, syntax-highlighted code blocks, context-aware conversations, and message saving capabilities.
 
-## Available Scripts
+---
+
+## ✨ Features
+
+- **🤖 AI-Powered Chat**: Seamless integration with the Cohere API (`command-xlarge-nightly` model) for intelligent, context-aware responses.
+- **✍️ Typing Simulation**: Smooth typing animation for AI bot responses to deliver a natural chat feel.
+- **💻 Code Syntax Highlighting**: Automatic formatting and syntax highlighting for code snippets using `react-syntax-highlighter` (Prism Twilight theme).
+- **🧠 Context Preservation & Pinning**: Maintains dynamic conversation history and allows pinning specific messages as reference context.
+- **📋 One-Click Copy**: Copy bot responses or generated code blocks directly to your clipboard.
+- **🎨 Custom Styling & Animations**: Styled user interface with responsive elements and smooth auto-scrolling to the latest message.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 18
+- **HTTP Client**: Axios
+- **AI Integration**: Cohere API
+- **Code Highlighting**: `react-syntax-highlighter` (Prism)
+- **Animations**: `@dotlottie/player-component`
+- **Styling**: Custom CSS (`src/style.css`)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure you have the following installed on your machine:
+- [Node.js](https://nodejs.org/) (v14+ recommended)
+- `npm` (comes with Node.js)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd myBot
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables:**
+   Create a `.env` file in the root directory and add your Cohere API key:
+   ```env
+   REACT_APP_COHERE_API_KEY=your_cohere_api_key_here
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm start
+   ```
+   Open [http://localhost:3000](http://localhost:3000) to view the application in your browser.
+
+---
+
+## 📁 Project Structure
+
+```text
+myBot/
+├── public/              # Static public assets
+├── src/
+│   ├── App.js           # Main application entry component
+│   ├── Chat.js          # Main Chat UI and Cohere API logic
+│   ├── style.css        # Custom application styling
+│   └── index.js         # React DOM rendering entry
+├── .gitignore
+├── package.json         # Project metadata and dependencies
+└── README.md            # Project documentation
+```
+
+---
+
+## 📜 Available Scripts
 
 In the project directory, you can run:
 
-### `npm start`
+- `npm start`: Runs the app in development mode.
+- `npm test`: Launches the test runner.
+- `npm run build`: Builds the app for production to the `build` folder.
+- `npm run eject`: Ejects project dependencies and configuration files.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🤝 Contributing
 
-### `npm test`
+Contributions, issues, and feature requests are welcome! Feel free to check the issues page if you want to contribute.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 📄 License
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This project is open source and available under the [MIT License](LICENSE).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
